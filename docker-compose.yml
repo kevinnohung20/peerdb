@@ -175,7 +175,7 @@ services:
     environment:
       <<: *catalog-config
       PEERDB_PASSWORD:
-      PEERDB_FLOW_SERVER_ADDRESS: grpc://flow_api:8112
+      PEERDB_FLOW_SERVER_ADDRESS: grpc://flow-api:8112
       PEERDB_MIGRATIONS_DISABLED: true
       RUST_LOG: info
       RUST_BACKTRACE: 1
@@ -193,7 +193,7 @@ services:
       - 3000:3000
     environment:
       <<: *catalog-config
-      PEERDB_FLOW_SERVER_HTTP: http://flow_api:8113
+      PEERDB_FLOW_SERVER_HTTP: http://flow-api:8113
       NEXTAUTH_SECRET: 7K9mP2xR8vL4nQ6wT3yB5zH1jF8cD2gM
       NEXTAUTH_URL: https://peerdba.ninunick.com.vn
       PEERDB_ALLOWED_TARGETS:
