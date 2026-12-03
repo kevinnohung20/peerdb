@@ -140,7 +140,9 @@ services:
         condition: service_completed_successfully
       temporal-admin-tools:
         condition: service_healthy
-
+    networks:
+      - default
+      - coolify_net
   flow-snapshot-worker:
     container_name: flow-snapshot-worker
     image: ghcr.io/peerdb-io/flow-snapshot-worker:stable-v0.37.17
@@ -152,7 +154,9 @@ services:
         condition: service_completed_successfully
       temporal-admin-tools:
         condition: service_healthy
-
+    networks:
+      - default
+      - coolify_net
   flow-worker:
     container_name: flow-worker
     image: ghcr.io/peerdb-io/flow-worker:stable-v0.37.17
@@ -166,7 +170,9 @@ services:
         condition: service_completed_successfully
       temporal-admin-tools:
         condition: service_healthy
-
+    networks:
+      - default
+      - coolify_net
   peerdb:
     container_name: peerdb-server
     stop_signal: SIGINT
@@ -227,6 +233,7 @@ volumes:
 
 networks:
   default:
- #   name: peerdb_network
+    name: peerdb_network
+  coolify_net:
     name: coolify
     external: true
