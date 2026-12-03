@@ -89,14 +89,14 @@ services:
     image: temporalio/admin-tools:1.25.2-tctl-1.18.1-cli-1.1.1@sha256:da0c7a7982b571857173ab8f058e7f139b3054800abb4dcb100445d29a563ee8
     stdin_open: true
     tty: true
-    entrypoint: /etc/temporal/entrypoint.sh
+   # entrypoint: /etc/temporal/entrypoint.sh
     healthcheck:
       test: ["CMD", "tctl", "workflow", "list"]
-      interval: 1s
+      interval: 5s
       timeout: 5s
       retries: 30
-    volumes:
-      - ./scripts/mirror-name-search.sh:/etc/temporal/entrypoint.sh
+  #  volumes:
+  #   - ./scripts/mirror-name-search.sh:/etc/temporal/entrypoint.sh
 
   temporal-ui:
     container_name: temporal-ui
