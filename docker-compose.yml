@@ -35,7 +35,8 @@ services:
   catalog:
     container_name: catalog
     image: postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
-    command: -c config_file=/etc/postgresql.conf
+    # command: -c config_file=/etc/postgresql.conf
+    command: postgres -c listen_addresses='*' -c max_connections=500
     restart: unless-stopped
     ports:
       - 9901:5432
@@ -48,8 +49,6 @@ services:
       - "host.docker.internal:host-gateway"
     volumes:
       - pgdata:/var/lib/postgresql
-      - ./volumes/postgresql.conf:/etc/postgresql.conf
-      - ./volumes/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d
     healthcheck:
       test: ["CMD", "pg_isready", "-d", "postgres", "-U", "postgres"]
       interval: 10s
@@ -194,7 +193,7 @@ services:
     environment:
       <<: *catalog-config
       PEERDB_FLOW_SERVER_HTTP: http://flow_api:8113
-      NEXTAUTH_SECRET: __changeme__
+      NEXTAUTH_SECRET: 7K9mP2xR8vL4nQ6wT3yB5zH1jF8cD2gM
       NEXTAUTH_URL: http://localhost:3000
       PEERDB_ALLOWED_TARGETS:
       PEERDB_CLICKHOUSE_ALLOWED_DOMAINS:
