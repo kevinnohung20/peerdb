@@ -115,6 +115,7 @@ services:
   flow-migrate:
     container_name: flow-migrate
     image: ghcr.io/peerdb-io/flow-api:stable-v0.37.17
+    restart: "no"
     entrypoint: ["/home/peerdb/peer-flow", "migrate"]
     environment:
       <<: *catalog-config
