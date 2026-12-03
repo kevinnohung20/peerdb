@@ -195,7 +195,7 @@ services:
       <<: *catalog-config
       PEERDB_FLOW_SERVER_HTTP: http://flow_api:8113
       NEXTAUTH_SECRET: 7K9mP2xR8vL4nQ6wT3yB5zH1jF8cD2gM
-      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_URL: https://peerdba.ninunick.com.vn
       PEERDB_ALLOWED_TARGETS:
       PEERDB_CLICKHOUSE_ALLOWED_DOMAINS:
       PEERDB_EXPERIMENTAL_ENABLE_SCRIPTING: true
